@@ -2,7 +2,7 @@
 
 
 This assignment assumes that you are using Python, and that you have
-installed and familiarized yourself with the NLTK 3 library. For full
+installed and familiarized yourself with the [NLTK 3 library](https://www.nltk.org/). For full
 credit, do Problem 1 and one of Problem 2 and Problem 3. Feel free
 to do all three, or to extend one of the problems, for extra credit.
 
