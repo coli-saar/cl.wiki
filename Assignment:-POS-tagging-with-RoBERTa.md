@@ -24,7 +24,7 @@ The tokens created by the RoBERTa tokenizer therefore don't necessarily match th
 
 Use the following function, inspired by [this tutorial](https://colab.research.google.com/github/huggingface/notebooks/blob/main/examples/token_classification.ipynb#scrollTo=n9qywopnIrJH), to tokenize the data and create a `labels` feature that assigns a POS tag to the first token for each word:
 
-```
+```python
 def tokenize_and_align_labels(examples, label_all_tokens=False, skip_index=-100):
     tokenized_inputs = tokenizer(examples["tokens"], truncation=True, is_split_into_words=True, padding=True) 
     labels = []
