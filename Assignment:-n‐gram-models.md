@@ -10,7 +10,7 @@ Please do not use any NLTK classes except those that are explicitly allowed.
 You can use numpy in all assignments if you find it useful.
 
 
-## Zipf's Law
+## 1 Zipf's Law
 
 Investigate Zipf's Law empirically. Use the following freely available corpora:
 
@@ -32,7 +32,7 @@ code.
 
 
 
-## Random Text Generation
+## 2 Random Text Generation
 
 In this assignment, you will reimplement the "[Dissociated Press](https://en.wikipedia.org/wiki/Dissociated_press)"
 system that was developed by MIT students in the 1970s. The purpose of this system is to generate random text from
@@ -53,14 +53,14 @@ your source code, and document any dependencies, such as links to the
 selected corpora.
 
 
-## Statistical Dependence
+## 3 Statistical Dependence
 
 In statistical NLP we frequently make independence assumptions about
 relevant events which are not actually correct in reality. We are
 asking you to test the independence assumptions of unigram language
 models.
 
-\emph{Pointwise mutual information},
+*Pointwise mutual information*,
 $$\mathrm{pmi}(w_1,w_2) = \log \frac{P(X_t = w_1, X_{t+1} = w_2)}{P(X_t =
   w_1) \cdot P(X_{t+1} = w_2)}
 \approx \log \frac{C(w_1 w_2) \cdot N}{C(w_1) \cdot C(w_2)},$$
