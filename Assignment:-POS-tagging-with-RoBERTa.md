@@ -104,7 +104,7 @@ for epoch in range(NUM_EPOCHS):
 		gold_outputs = batch["labels"]
 		
 		predicted_logits = model(inputs)
-		loss = loss_function(predicted_logits, gold_outputs)
+		batch_loss = loss_function(predicted_logits, gold_outputs)
 		
 		optimizer.zero_grad()
 		batch_loss.backward()
