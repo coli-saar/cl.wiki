@@ -9,7 +9,7 @@ Be aware that training a neural network is time-intensive. On my computer, one e
 
 ## Loading the corpus
 
-For this assignment, we will use the `de-gsd` section of the English [Universal Dependencies](https://huggingface.co/datasets/universal_dependencies) dataset. Each token in this dataset has been annotated with a POS tag from the [Universal POS tagset](https://universaldependencies.org/u/pos/).
+For this assignment, we will use the `de-gsd` section of the German [Universal Dependencies](https://huggingface.co/datasets/universal_dependencies) dataset. Each token in this dataset has been annotated with a POS tag from the [Universal POS tagset](https://universaldependencies.org/u/pos/).
 
 Use the [load_dataset](https://huggingface.co/docs/datasets/load_hub) to download `de-gsd` from the Huggingface dataset hub. You can use `universal_dependencies` as the "path" and `de-gsd` as the "name".
 
