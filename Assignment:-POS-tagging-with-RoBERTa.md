@@ -11,7 +11,7 @@ Be aware that training a neural network is time-intensive. On my computer, one e
 
 For this assignment, we will use the `de-gsd` section of the German [Universal Dependencies](https://huggingface.co/datasets/universal_dependencies) dataset. Each token in this dataset has been annotated with a POS tag from the [Universal POS tagset](https://universaldependencies.org/u/pos/).
 
-Use the [load_dataset](https://huggingface.co/docs/datasets/load_hub) to download `de-gsd` from the Huggingface dataset hub. You can use `universal_dependencies` as the "path" and `de-gsd` as the "name".
+Use the [load_dataset](https://huggingface.co/docs/datasets/load_hub) function to download `de-gsd` from the Huggingface dataset hub. You can use `universal_dependencies` as the "path" and `de-gsd` as the "name".
 
 Explore the dataset, e.g. by counting the instances in the train, validation, and test set. Read the first couple of sentences with their associated POS tags (in the `upos` feature), and store the list of possible POS tags in a variable.
 
@@ -78,7 +78,7 @@ Try out the DataLoader by iterating over a few elements. You should obtain dicti
 
 ## Defining your neural model
 
-In this assignment, we will implement a very simple neural tagging model. Given a single input sequence **x** of length *n*, we will first apply [XLM-RoBERTa](https://huggingface.co/docs/transformers/model_doc/xlm-roberta#transformers.XLMRobertaModel) to obtain a sequence **h** of hidden states, one for each token in **x**. We will then run each element of **h** through a [Linear](https://pytorch.org/docs/stable/generated/torch.nn.Linear.html) layer, which projects the 768-dimensional XLM-RoBERTa states down to the 18 choices of POS tag, obtaining a sequence **y** of *n* logits. Finally, we apply a softmax operation at each position to obtain a probability distribution over POS tags.
+In this assignment, we will implement a very simple neural tagging model. Given a single input sequence **x** of length *n*, we will first apply [XLM-RoBERTa](https://huggingface.co/docs/transformers/model_doc/xlm-roberta#transformers.XLMRobertaModel) to obtain a sequence **h** of hidden states, one for each token in **x**. We will then run each element of **h** through a [Linear](https://pytorch.org/docs/stable/generated/torch.nn.Linear.html) layer, which projects the 768-dimensional XLM-RoBERTa states down to the 17 choices of POS tag, obtaining a sequence **y** of *n* logits. Finally, we apply a softmax operation at each position to obtain a probability distribution over POS tags.
 
 In practice, the neatest way to implement such a model is to implement your own subclass of the [Module](https://pytorch.org/docs/stable/generated/torch.nn.Module.html) class from Pytorch. You can set up all the component models (RoBERTa, Linear) in the `__init__` method, and then you implement the `forward` method to transform your model inputs into your model outputs. Here are some notes that may help you:
 
