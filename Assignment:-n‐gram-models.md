@@ -38,7 +38,7 @@ In this assignment, you will reimplement the "[Dissociated Press](https://en.wik
 system that was developed by MIT students in the 1970s. The purpose of this system is to generate random text from
 an *n*-gram model over a corpus.
 
-Train an instance of [this n-gram class](https://github.com/coli-saar/cl/blob/main/a1/ngram.py) using a
+We have provided a [Python class for training n-gram models](https://github.com/coli-saar/cl/blob/main/a1/ngram.py) that you're welcome to use. Train an instance of this class on a
 corpus of your choice (from the problem above or elsewhere), and name it `ngram`. You can then use `ngram[context]` to determine the
 probability distribution for the next word given the previous *n*-1
 words. Given this distribution, you can use the `generate` method 
