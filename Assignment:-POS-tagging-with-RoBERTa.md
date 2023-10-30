@@ -1,6 +1,6 @@
 # Part-of-speech tagging with RoBERTa
 
-In this assignment, you will reimplement the part-of-speech tagger from an earlier exercise with neural networks. We will use the [Pytorch](https://pytorch.org/) library and make extensive use of prepackaged datasets and pretrained models from [Huggingface](https://huggingface.co/). More specifically, we will implement a very simple tagging model that just puts a linear layer on top of [RoBERTa](https://huggingface.co/docs/transformers/model_doc/roberta), an optimized variant of BERT.
+In this assignment, you will reimplement the part-of-speech tagger from an [earlier exercise](https://github.com/coli-saar/cl/wiki/Assignment:-POS-tagging-with-HMMs) with neural networks. We will use the [Pytorch](https://pytorch.org/) library and make extensive use of prepackaged datasets and pretrained models from [Huggingface](https://huggingface.co/). More specifically, we will implement a very simple tagging model that just puts a linear layer on top of [XLM-RoBERTa](https://huggingface.co/docs/transformers/model_doc/xlm-roberta), an optimized, crosslingual variant of BERT that is trained on 100 languages. The instructions below are more detailed than in earlier assignments to help you navigate these more complicated libraries.
 
 There are a lot of tutorials on implementing neural tagging models on the Internet. You are welcome to read and watch them, but please submit code that is your own and not copied. Plagiarism is not okay and will have consequences. I trust your honesty in this.
 
@@ -9,18 +9,18 @@ Be aware that training a neural network is time-intensive. On my computer, one e
 
 ## Loading the corpus
 
-For this assignment, we will use the `en-ewt` section of the English [Universal Dependencies](https://huggingface.co/datasets/universal_dependencies) dataset. Each token in this dataset has been annotated with a POS tag from the [Universal POS tagset](https://universaldependencies.org/u/pos/).
+For this assignment, we will use the `de-gsd` section of the English [Universal Dependencies](https://huggingface.co/datasets/universal_dependencies) dataset. Each token in this dataset has been annotated with a POS tag from the [Universal POS tagset](https://universaldependencies.org/u/pos/).
 
-Use the [load_dataset](https://huggingface.co/docs/datasets/load_hub) to download `en-ewt` from the Huggingface dataset hub. You can use `universal_dependencies` as the "path" and `en-ewt` as the "name".
+Use the [load_dataset](https://huggingface.co/docs/datasets/load_hub) to download `de-gsd` from the Huggingface dataset hub. You can use `universal_dependencies` as the "path" and `de-gsd` as the "name".
 
 Explore the dataset, e.g. by counting the instances in the train, validation, and test set. Read the first couple of sentences with their associated POS tags (in the `upos` feature), and store the list of possible POS tags in a variable.
 
 
 ## Tokenization
 
-RoBERTa comes with its own [tokenizer](https://huggingface.co/docs/transformers/model_doc/roberta#transformers.RobertaTokenizerFast), which can split words into subword units to avoid out-of-vocabulary issues. Install the RoBERTa tokenizer as explained in the documentation (note [this detail](https://discuss.huggingface.co/t/bpe-tokenizers-and-spaces-before-words/475)).
+XLM-RoBERTa comes with its own [tokenizer](https://huggingface.co/docs/transformers/model_doc/xlm-roberta#transformers.XLMRobertaTokenizer), which can split words into subword units to avoid out-of-vocabulary issues. Install the XLM-RoBERTa tokenizer as explained in the documentation (note [this detail](https://discuss.huggingface.co/t/bpe-tokenizers-and-spaces-before-words/475)). Any comments that you find on the Internet about the original RoBERTa tokenizer also apply to XLM-RoBERTa; but note that other language models, such as BERT, use different tokenizers.
 
-The tokens created by the RoBERTa tokenizer therefore don't necessarily match the tokens in the dataset; the sequence of POS tag labels will typically be shorter than the sequence of input tokens, and we have to match them up again.
+The tokens created by the XLM-RoBERTa tokenizer therefore don't necessarily match the tokens in the dataset; the sequence of POS tag labels will typically be shorter than the sequence of input tokens, and we have to match them up again.
 
 Use the following function, inspired by [this tutorial](https://colab.research.google.com/github/huggingface/notebooks/blob/main/examples/token_classification.ipynb#scrollTo=n9qywopnIrJH), to tokenize the data and create a `labels` feature that assigns a POS tag to the first token for each word:
 
@@ -71,20 +71,20 @@ Use Huggingface's [map](https://huggingface.co/docs/datasets/v2.14.5/en/package_
 
 While you're at it, group your training instances into [minibatches](https://machinelearningmastery.com/gentle-introduction-mini-batch-gradient-descent-configure-batch-size/) when you create the DataLoader; then each time you obtain a new element from the DataLoader when you iterate over it, you will obtain a tensor that represents the entire minibatch. As you do this, you need to make sure that all input sentences in the same batch are of the same length. You can achieve this by allowing the `map` function to pad them with dummy tokens. 
 
-Note that the dataset then contains both the `input_ids` feature as before and an `attention_mask` feature that tells you which tokens are real tokens and which ones were added in the padding step. Make sure you pass the `attention_mask` as input to RoBERTa so it handles them correctly in its internal computations.
+Note that the dataset then contains both the `input_ids` feature as before and an `attention_mask` feature that tells you which tokens are real tokens and which ones were added in the padding step. Make sure you pass the `attention_mask` as input to XLM-RoBERTa so it handles them correctly in its internal computations.
 
 Try out the DataLoader by iterating over a few elements. You should obtain dictionaries with the keys `input_ids`, `attention_mask`, and `labels`. Its values should be Pytorch [LongTensors](https://pytorch.org/docs/stable/tensors.html) of shape `(batch size, seqlen)`, where `seqlen` is the length of the (padded) sequences in each batch. Notice that `seqlen` can have different values for different batches. Print the first batch.
 
 
 ## Defining your neural model
 
-In this assignment, we will implement a very simple neural tagging model. Given a single input sequence **x** of length *n*, we will first apply [RoBERTa](https://huggingface.co/transformers/v2.9.1/model_doc/roberta.html#robertamodel) to obtain a sequence **h** of hidden states, one for each token in **x**. We will then run each element of **h** through a [Linear](https://pytorch.org/docs/stable/generated/torch.nn.Linear.html) layer, which projects the 768-dimensional RoBERTa states down to the 18 choices of POS tag, obtaining a sequence **y** of *n* logits. Finally, we apply a softmax operation at each position to obtain a probability distribution over POS tags.
+In this assignment, we will implement a very simple neural tagging model. Given a single input sequence **x** of length *n*, we will first apply [XLM-RoBERTa](https://huggingface.co/docs/transformers/model_doc/xlm-roberta#transformers.XLMRobertaModel) to obtain a sequence **h** of hidden states, one for each token in **x**. We will then run each element of **h** through a [Linear](https://pytorch.org/docs/stable/generated/torch.nn.Linear.html) layer, which projects the 768-dimensional XLM-RoBERTa states down to the 18 choices of POS tag, obtaining a sequence **y** of *n* logits. Finally, we apply a softmax operation at each position to obtain a probability distribution over POS tags.
 
 In practice, the neatest way to implement such a model is to implement your own subclass of the [Module](https://pytorch.org/docs/stable/generated/torch.nn.Module.html) class from Pytorch. You can set up all the component models (RoBERTa, Linear) in the `__init__` method, and then you implement the `forward` method to transform your model inputs into your model outputs. Here are some notes that may help you:
 
 - It is customary to return not the actual probability distributions (after the application of softmax) from the `forward` method, but only the [logits](https://stackoverflow.com/questions/46218566/pytorch-equivalence-for-softmax-cross-entropy-with-logits). You can then directly pass these logits into the [CrossEntropyLoss](https://pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html) loss function for comparison with the gold labels.
-- When you train your neural network, the backpropagation algorithm will, by default, attempt to optimize all parameters of your model. In the case of the model sketched above, this includes all 125M parameters of RoBERTa, rather than the 15k of your linear layer. You can set the `requires_grad` attribute of the [Parameter](https://pytorch.org/docs/stable/generated/torch.nn.parameter.Parameter.html)s in RoBERTa to `False` to "freeze" them and keep them from being optimized; see e.g. [this discussion](https://discuss.pytorch.org/t/passing-a-subset-of-the-parameters-to-an-optimizer-equivalent-to-setting-requires-grad-of-subset-only-to-true/42866). You can recognize RoBERTa's parameters by the fact that their names all start with `roberta`.
-- Note that RobertaModel's `forward` method accepts an `attention_mask` parameter in which you can pass the attention mask you got from the padding step above. This is described better in the documentation of [BertModel](https://huggingface.co/transformers/v2.9.1/model_doc/bert.html#transformers.BertModel.forward), from which RobertaModel inherits.
+- When you train your neural network, the backpropagation algorithm will, by default, attempt to optimize all parameters of your model. In the case of the model sketched above, this includes all 125M parameters of XLM-RoBERTa, rather than the 15k of your linear layer. You can set the `requires_grad` attribute of the [Parameter](https://pytorch.org/docs/stable/generated/torch.nn.parameter.Parameter.html)s in XLM-RoBERTa to `False` to "freeze" them and keep them from being optimized; see e.g. [this discussion](https://discuss.pytorch.org/t/passing-a-subset-of-the-parameters-to-an-optimizer-equivalent-to-setting-requires-grad-of-subset-only-to-true/42866). You can recognize XLM-RoBERTa's parameters by the fact that their names all start with `roberta`.
+- Note that XLMRobertaModel's `forward` method accepts an `attention_mask` parameter in which you can pass the attention mask you got from the padding step above. This is described better in the documentation of [BertModel](https://huggingface.co/transformers/v2.9.1/model_doc/bert.html#transformers.BertModel.forward), from which XLMRobertaModel inherits.
 - A very common source of bugs is to pass tensors of the wrong [shape](https://pytorch.org/tutorials/beginner/introyt/tensors_deeper_tutorial.html) to a function. I suggest adding a comment after every line of code that computes a tensor to write down its shape. Print a tensor's `shape` attribute to keep track of whether it has the shape you think it does.
 
 Implement the Module described above, apply it to a minibatch of inputs, and print the outputs. (Note that they will change every time you run the program because the weights in the Linear layer are initialized randomly.)
@@ -139,13 +139,14 @@ Some notes:
 
 ## Where to go from here
 
-The model we implemented above is very simple, and probably not the most accurate model you can build with RoBERTa. I get just under 95% accuracy on a typical training run.
+The model we implemented above is very simple, and probably not the most accurate model you can build with XLM-RoBERTa. I get just under 95% accuracy on a typical training run.
 
 Feel free to extend the model for extra credit. Here are some ideas that might improve the accuracy:
 
 - Use multiple linear layers rather than just one, separated by a nonlinearity.
 - Replace the linear layers by an LSTM or transformer layer.
-- Finetune RoBERTa directly; this will probably be much slower to train because RoBERTa has far more parameters than the linear layer. You can do this by not setting `requires_grad` to False.
+- Finetune XLM-RoBERTa directly; this will probably be much slower to train because RoBERTa has far more parameters than the linear layer. You can do this by not setting `requires_grad` to False.
+- Try your tagger out on [other languages](https://huggingface.co/datasets/universal_dependencies) that XLM-RoBERTa supports and compare your results. You can find the list in Appendix A of [the XLM-RoBERTa paper](https://arxiv.org/abs/1911.02116).
 
 Furthermore, while you can probably train such a small model on the CPU, you could also try out [training on the GPU](https://wandb.ai/wandb/common-ml-errors/reports/How-To-Use-GPU-with-PyTorch---VmlldzozMzAxMDk) if you have one. If you want to train on a modern Mac (with Apple Silicon, e.g. the M1 chip), you can use the [MPS backend](https://pytorch.org/docs/stable/notes/mps.html) (but be sure to use an up-to-date version of Pytorch).
 
