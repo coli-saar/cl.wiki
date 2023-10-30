@@ -126,7 +126,7 @@ Train your model and submit a picture of a learning curve. Your goal should be t
 
 ## Evaluation
 
-Finally, you should evaluate your model on unseen data. Run your model on the validation dataset after each epoch of training and report the accuracy.
+Finally, you should evaluate your model on unseen data. Run your model on the validation dataset after each epoch of training and report the accuracy. Compare your results to those of the [HMM assignment](https://github.com/coli-saar/cl/wiki/Assignment:-POS-tagging-with-HMMs), and discuss the advantages and disadvantages of the two tagging models.
 
 Some notes:
 
