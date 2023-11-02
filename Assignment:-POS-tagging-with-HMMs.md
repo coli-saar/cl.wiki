@@ -1,5 +1,3 @@
-# Part-of-speech tagging with HMMs
-
 Implement a bigram part-of-speech (POS) tagger based on Hidden Markov Models from scratch. Using NLTK is disallowed, except for the modules explicitly listed below. For this, you will need to develop and/or utilize the following modules:
 
 - Corpus reader and writer (10 points)

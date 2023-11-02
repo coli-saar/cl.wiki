@@ -1,5 +1,3 @@
-# N-gram models
-
 
 This assignment assumes that you are using Python, and that you have
 installed and familiarized yourself with the [NLTK 3 library](https://www.nltk.org/). For full
