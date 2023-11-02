@@ -1,5 +1,3 @@
-# Context-free grammars and CKY parsing
-
 In this assignment, you get to experiment with large-scale
 context-free grammar (CFG) parsing using Python and NLTK. More
 specifically, we are asking you to implement the Cocke-Kasami-Younger
@@ -47,7 +45,7 @@ Form](https://en.wikipedia.org/wiki/Chomsky_normal_form) (CNF), which you will n
 implement a conversion module for extra credit, but for your
 convenience, we have already converted the ATIS CFG into CNF; you can
 [download it from Github](https://github.com/coli-saar/cl/blob/main/a3/atis.zip).
-You\linebreak can then read the grammar from the file using
+You can then read the grammar from the file using
 [CFG.fromstring()](https://www.nltk.org/howto/grammar.html#grammar-parsing)  and utilize the  features of the
 [nltk.grammar](https://www.nltk.org/howto/grammar.html) module on the resulting object.
 
@@ -66,7 +64,7 @@ tried.
 Now extend your CKY recognizer into a parser by
 adding backpointers. Also implement a function that extracts the set
 of all parse trees from the backpointers in the chart. Feel free to
-use the NLTK module [nltk.tree](https://www.nltk.org/howto/tree.html) for this purpose; notice that only objects of class `ImmutableTree`s can be used as elements of Python sets,
+use the NLTK module [nltk.tree](https://www.nltk.org/howto/tree.html) for this purpose; notice that only objects of class `ImmutableTree` can be used as elements of Python sets,
 whereas raw `Tree` objects cannot.
 
 ### Submission
