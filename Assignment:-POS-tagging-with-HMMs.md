@@ -21,9 +21,9 @@ There are plenty of other detailed illustrations for the Viterbi algorithm on th
 
 Second, estimate the parameters of your HMM from data, i.e. the initial, transition, and emission probabilities. Implement a maximum likelihood training procedure for supervised learning of HMMs.
 
-You can get the German GSD Universal Dependencies corpus from [this repository](https://github.com/UniversalDependencies/UD_German-GSD/tree/master). It contains a training set, a test set, and an evaluation set. The [training set](https://github.com/UniversalDependencies/UD_German-GSD/blob/master/de_gsd-ud-train.conllu)  and the [test set](https://github.com/UniversalDependencies/UD_German-GSD/blob/master/de_gsd-ud-test.conllu) are written in the commonly used [CoNLL-U format](https://universaldependencies.org/format.html). They are text files with multiple colums; the second column contains the words, the POS tags are in the fourth column, and empty lines delimit sentences. The corpus uses the [UD POS tagset](https://universaldependencies.org/u/pos/).
+You can get the German GSD Universal Dependencies corpus from [this repository](https://github.com/UniversalDependencies/UD_German-GSD/tree/master). It contains a training set, a test set, and an evaluation set. The [training set](https://github.com/UniversalDependencies/UD_German-GSD/blob/master/de_gsd-ud-train.conllu)  and the [test set](https://github.com/UniversalDependencies/UD_German-GSD/blob/master/de_gsd-ud-test.conllu) are written in the commonly used [CoNLL-U format](https://universaldependencies.org/format.html). They are text files with multiple colums; the second column contains the words, the POS tags are in the fourth column, and empty lines delimit sentences. The corpus uses the [UD POS tagset](https://universaldependencies.org/u/pos/). 
 
-Feel free to use the [conllu](https://pypi.org/project/conllu/) library to read the corpora.
+Feel free to use the [conllu](https://pypi.org/project/conllu/) library to read the corpora. This will put the UD POS tags into the `upos` field.
 
 
 ## Evaluation
