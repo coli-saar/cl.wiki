@@ -10,6 +10,8 @@ parser from scratch, using NLTK only to represent
 [grammars](https://www.nltk.org/api/nltk.grammar.html) and
 [trees](https://www.nltk.org/api/nltk.tree.html).
 
+### Grammar and corpus loading (10 points)
+
 The grammar stems from a project dealing with implementing spoken
 language processing systems in the airline industry -- the [Airline
 Travel Information System](https://catalog.ldc.upenn.edu/docs/LDC93S4B/corpus.html) (ATIS). The ATIS CFG is available in the
@@ -49,25 +51,26 @@ You can then read the grammar from the file using
 [CFG.fromstring()](https://www.nltk.org/howto/grammar.html#grammar-parsing)  and utilize the  features of the
 [nltk.grammar](https://www.nltk.org/howto/grammar.html) module on the resulting object.
 
-### Recognizer
+### Recognizer (45 points)
 
 Implement the CKY algorithm and use it as a
-recognizer. That is, given an input sentence, the procedure should
+recognizer. That is, given an input sentence, your program should
 decide whether the sentence is in the language of the CFG or not. Test
 the recognizer on the ATIS test sentences (not all of which are grammatical), but also by feeding it
 other sentences to see whether it properly rejects ungrammatical
 sentences as well. Submit some of the ungrammatical sentences you
 tried.
 
-### Parser
+### Parser (35 points)
 
 Now extend your CKY recognizer into a parser by
 adding backpointers. Also implement a function that extracts the set
 of all parse trees from the backpointers in the chart. Feel free to
-use the NLTK module [nltk.tree](https://www.nltk.org/howto/tree.html) for this purpose; notice that only objects of class `ImmutableTree` can be used as elements of Python sets,
+use the NLTK module [nltk.tree](https://www.nltk.org/howto/tree.html) for this purpose.
+Notice that only objects of class `ImmutableTree` can be used as elements of Python sets,
 whereas raw `Tree` objects cannot.
 
-### Submission
+### Presenting your results (10 points)
 
 Submit your code, outputs, and a `README` file. The
 outputs should consist of at least: (1) your parsing results (number
@@ -80,8 +83,8 @@ its `draw` method, and check your parse tree counts against
 
 ### Extra credit
 
-If you still have time left, here's a project
-for extra credit. Perhaps it has occurred to you that it is quite
+If you still have time left, here's an idea for an extra credits project.
+Perhaps it has occurred to you that it is quite
 wasteful to compute all parse trees just to find out how many parse
 trees there are. Figure out how to compute the number of parse trees
 for an entry $A \in \mbox{Ch}(i,k)$ from your chart with backpointers,
