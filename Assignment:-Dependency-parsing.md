@@ -51,7 +51,7 @@ The Dozat & Manning edge scoring model is quite simple, even if it is not explai
 In a nutshell, you will proceed as follows:
 
 - From the XLM-RoBERTa embeddings of each token, extract representations `H_head` and `H_dep` using a one-layer [MLP](https://en.wikipedia.org/wiki/Multilayer_perceptron) with some output dimension $d$ (see the D&M paper for suggestions on hyperparameters).
-- Calculate a score for each pair a potential head i and potential dependent j, by multiplying `H_head[i].transpose * U1 * H_dep[j] + H_head[i].transpose * u2`. U1 is a $d \times d$ matrix, and u2 is a $d$-dimensional vector. Make sure that `H_head` and `H_dep` are of the right shapes to make all the [matrix multiplications](https://pytorch.org/docs/stable/generated/torch.matmul.html) work; the result should be a single number.
+- Calculate a score for each pair a potential head i and potential dependent j, by multiplying `H_head[i].transpose * U1 * H_dep[j] + H_head[i].transpose * u2`. U1 is a $d \times d$ matrix, and u2 is a $d$-dimensional vector; their entries are parameters of the model which are learned in training. Make sure that `H_head` and `H_dep` are of the right shapes to make all the [matrix multiplications](https://pytorch.org/docs/stable/generated/torch.matmul.html) work; the result should be a single number.
 - Treat these scores as the logits in a cross-entropy loss, as discussed in [the tagging assignment](https://github.com/coli-saar/cl/wiki/Assignment:-POS-tagging-with-RoBERTa#defining-your-neural-model).
 
 Note that if you do a bit of thinking with pen and paper, you can consolidate the $O(n^2)$ matrix multiplications into a single tensor multiplication, yielding very concise and efficient code.
