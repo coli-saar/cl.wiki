@@ -51,6 +51,8 @@ In a nutshell, you will proceed as follows:
 
 Note that if you do a bit of thinking with pen and paper, you can consolidate the $O(n^2)$ matrix multiplications into a single tensor multiplication, yielding very concise and efficient code.
 
+Note also that you can use the [Parameter](https://pytorch.org/docs/stable/generated/torch.nn.parameter.Parameter.html) class in Pytorch to allocate a tensor whose elements will be optimized in training. This may be useful to you, but if you use Parameters, be aware that Pytorch will not automatically initialize them with reasonable values when training starts. You would have to initialize them yourself, e.g. using [one of the methods provided by Pytorch](https://pytorch.org/docs/stable/nn.init.html).
+
 
 ## Training
 
