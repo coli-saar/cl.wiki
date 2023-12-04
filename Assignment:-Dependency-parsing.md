@@ -1,5 +1,10 @@
 In this assignment, you will implement a graph-based dependency parser. More specifically, you will implement the neural edge scoring model by [Dozat & Manning](https://arxiv.org/abs/1611.01734), using RoBERTa encodings for the tokens rather than a three-layer BiLSTM as they did.
 
+Throughout the assignment, be aware of the following pitfalls:
+
+- The tokenization in the CoNLL-U files with the dependency annotations is not the same as the tokenization produced by the RoBERTa tokenizer. You are familiar with this from the tagging assignment, but it is now even more unpleasant because you are predicting positions in the sentence and not just POS tags, and may therefore have to map RoBERTa positions back into CoNLL-U positions.
+- The HEAD annotations in the CoNLL-U files start counting at 1 for the position of the first word; a head of 0 is used to indicate the root node of the dependency tree. By contrast, Python will start counting positions in a list or tensor at 0. Finally, the RoBERTa tokenizer inserts a beginning-of-sequence symbol `<s>` at the start of the sentence, pushing the position of the first "real" token to 1. You should document your data structures extra carefully to navigate this jungle of indexing decisions.
+
 ## Loading the corpus
 
 Use the Huggingface and Pytorch methods for loading the `en_ewt` UD dataset, as in the [RoBERTa POS tagging assignment](https://github.com/coli-saar/cl/wiki/Assignment:-POS-tagging-with-RoBERTa). Unlike in that assignment, we will ignore the annotated POS tags and focus on the `head` and `deprel` features. Check the [CoNLL-U documentation](https://universaldependencies.org/format.html) and the documentation of [UD dependency relations](https://universaldependencies.org/u/dep/) for details.
