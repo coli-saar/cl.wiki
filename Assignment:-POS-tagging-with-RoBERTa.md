@@ -1,6 +1,6 @@
 In this assignment, you will reimplement the part-of-speech tagger from an [earlier exercise](https://github.com/coli-saar/cl/wiki/Assignment:-POS-tagging-with-HMMs) with neural networks. We will use the [Pytorch](https://pytorch.org/) library and make extensive use of prepackaged datasets and pretrained models from [Huggingface](https://huggingface.co/). More specifically, we will implement a very simple tagging model that just puts a linear layer on top of [XLM-RoBERTa](https://huggingface.co/docs/transformers/model_doc/xlm-roberta), an optimized, crosslingual variant of BERT that is trained on 100 languages. The instructions below are more detailed than in earlier assignments to help you navigate these more complicated libraries.
 
-There are a lot of tutorials on implementing neural tagging models on the Internet. You are welcome to read and watch them, but please submit code that is your own and not copied. Plagiarism is not okay and will have consequences. I trust your honesty in this.
+There are a lot of tutorials on implementing neural tagging models on the Internet. You are welcome to read and watch them, but please submit code that is your own and not copied. Please also refrain from using LLM-based code generation tools such as Copilot. Plagiarism is not okay and will have consequences. I trust your honesty in this.
 
 Be aware that training a neural network is time-intensive. On my computer, one epoch of training takes a few minutes, and a complete training run takes up to an hour. Consider developing and debugging your code on a subset of the training corpus (e.g. the first minibatch) until you believe it works correctly. Also, make sure that you start early. If your own computer is not fast enough to train a neural network, feel free to use the department's compute servers or [Google Colab](https://colab.research.google.com/).
 
@@ -122,12 +122,12 @@ The call to the `loss_function` computes the loss of your model's predictions ag
 Implement this properly for your own model. Here are some tips:
 
 - Typical choices for the loss and optimizer are [CrossEntropyLoss](https://pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html) and [Adam](https://pytorch.org/docs/stable/generated/torch.optim.Adam.html). You may need to play around a bit to find a good learning rate for the optimizer. Note that if you change the batch size, you may need to [also adjust the learning rate](https://stackoverflow.com/questions/53033556/how-should-the-learning-rate-change-as-the-batch-size-change).
-- Observe that the shape of the tensor that your model returns may not be suitable to be passed directly into the loss function. The [view](https://pytorch.org/docs/stable/generated/torch.Tensor.view.html) and/or [transpose](https://pytorch.org/docs/stable/generated/torch.transpose.html) functions may be useful here.
+- Observe that the shape of the tensor that your model returns may not be suitable to be passed directly into the loss function. The [view](https://pytorch.org/docs/stable/generated/torch.Tensor.view.html), [flatten](https://pytorch.org/docs/stable/generated/torch.flatten.html), and/or [transpose](https://pytorch.org/docs/stable/generated/torch.transpose.html) functions may be useful here.
 - By default, the loss function returns a tensor with a separate loss for each token. Check out the `reduce` and `reduction` parameters to aggregate them into a single FloatTensor for the whole minibatch.
 
-Finally, I urge you in the strongest terms to plot [learning curves](https://machinelearningmastery.com/learning-curves-for-diagnosing-machine-learning-model-performance/) during training, so you can diagnose whether your model is learning and how well. There are many ways to do this; my favorite right now is [Weights & Biases](https://docs.wandb.ai/quickstart), which is very easy to set up and free for personal use.
+Plot [learning curves](https://machinelearningmastery.com/learning-curves-for-diagnosing-machine-learning-model-performance/) during training, so you can diagnose whether your model is learning and how well. There are many ways to do this; my favorite right now is [Weights & Biases](https://docs.wandb.ai/quickstart), which is very easy to set up and free for personal use. 
 
-Train your model and submit a picture of a learning curve. Your goal should be to get the training loss very close to zero. (A training loss of exactly zero would mean that the model has perfectly memorized the training data.)
+Submit some representative pictures of your learning curves. Your goal should be to get the training loss very close to zero. (A training loss of exactly zero would mean that the model has perfectly memorized the training data.)
 
 
 ## Evaluation
