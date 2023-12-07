@@ -4,6 +4,14 @@ There are a lot of tutorials on implementing neural tagging models on the Intern
 
 Be aware that training a neural network is time-intensive. On my computer, one epoch of training takes a few minutes, and a complete training run takes up to an hour. Consider developing and debugging your code on a subset of the training corpus (e.g. the first minibatch) until you believe it works correctly. Also, make sure that you start early. If your own computer is not fast enough to train a neural network, feel free to use the department's compute servers or [Google Colab](https://colab.research.google.com/).
 
+The points for this assignment are distributed as follows:
+
+- Data loading and tokenization: 15 
+- Defining the neural model: 30 
+- Training: 35
+- Evaluation (on the development set): 20
+
+
 
 ## Loading the corpus
 
@@ -98,7 +106,7 @@ optimizer = <create your optimizer>
 
 for epoch in range(NUM_EPOCHS):
 	for batch in dataloader:
-		inputs = batch["inputs"]
+		inputs = batch["input_ids"]
 		gold_outputs = batch["labels"]
 		
 		predicted_logits = model(inputs)
@@ -145,6 +153,7 @@ Feel free to extend the model for extra credit. Here are some ideas that might i
 - Replace the linear layers by an LSTM or transformer layer.
 - Finetune XLM-RoBERTa directly; this will probably be much slower to train because RoBERTa has far more parameters than the linear layer. You can do this by not setting `requires_grad` to False.
 - Try your tagger out on [other languages](https://huggingface.co/datasets/universal_dependencies) that XLM-RoBERTa supports and compare your results. You can find the list in Appendix A of [the XLM-RoBERTa paper](https://arxiv.org/abs/1911.02116).
+- Optimize your hyperparameters to see if you can improve the accuracy.
 
 Furthermore, while you can probably train such a small model on the CPU, you could also try out [training on the GPU](https://wandb.ai/wandb/common-ml-errors/reports/How-To-Use-GPU-with-PyTorch---VmlldzozMzAxMDk) if you have one. If you want to train on a modern Mac (with Apple Silicon, e.g. the M1 chip), you can use the [MPS backend](https://pytorch.org/docs/stable/notes/mps.html) (but be sure to use an up-to-date version of Pytorch).
 
