@@ -72,13 +72,14 @@ After each epoch, report the "head tagging accuracy" on the dev set. This is a n
 
 ## Evaluation: MST parsing (10 points)
 
-There is no guarantee that if you simply pick the locally best head for each word, you will get a tree. Thus we will need to feed the [log-softmax](https://pytorch.org/docs/stable/generated/torch.nn.functional.log_softmax.html#torch.nn.functional.log_softmax) of each edge score into the [Chu-Liu-Edmonds algorithm](https://en.wikipedia.org/wiki/Edmonds%27_algorithm) to obtain a maximum spanning tree. Feel free to use an off-the-shelf implementation of CLE (e.g. [this one](https://pypi.org/project/ufal.chu-liu-edmonds/)), or implement your own for extra credit.
+When you parse the dev set by predicting best heads, there is no guarantee that the edges you predict form a tree.
+Thus we will need to feed the [log-softmax](https://pytorch.org/docs/stable/generated/torch.nn.functional.log_softmax.html#torch.nn.functional.log_softmax) of each edge score into the [Chu-Liu-Edmonds algorithm](https://en.wikipedia.org/wiki/Edmonds%27_algorithm) to obtain a maximum spanning tree. Feel free to use an off-the-shelf implementation of CLE (e.g. [this one](https://pypi.org/project/ufal.chu-liu-edmonds/)), or implement your own for extra credit.
 
 You will need to take great care to pass the right values to your CLE implementation, and that you interpret these values correctly. If you want to pass the scores for all token pairs to CLE, you will need to make sure that the algorithm doesn't assign heads to tokens that should not have heads (because they are not the first token for a word). If you filter the token scores so only the scores for first word tokens remain, you will have to make sure that your predicted heads and the annotated gold heads agree on whether they represent token positions or word positions. 
 
 [Advanced indexing](https://numpy.org/doc/stable/user/basics.indexing.html#advanced-indexing) in Numpy may or may not be useful to you; although it is not well documented, the same indexing will work in Pytorch.
 
-### Submission
+## Submission
 
 Document the best values you obtained for training loss, head tagging accuracy, and UAS, and how you got them.
 Submit a picture of the learning curves that show how these metrics evolved in training.
