@@ -4,9 +4,12 @@ Instead of a written exam, you will do final projects to get credit for this cla
 
 - Everyone who wants credit for the course needs to complete a final project. The final project will be graded. The grade for the project will contribute to the grade for the course as a whole as described in the first lecture. Please work on your project independently of the other students, so I can assess your personal capabilities. You can still brainstorm project ideas with others. I trust you to be honest about this.
 - The topic of the project should solve some problem in computational linguistics, using methods that were taught in this course. If you want to use some other method, please come talk to me. In this case, please have a more conventional Plan B (which is more directly related to the course topics) in case we can't make your original idea work.
+- I would prefer to see projects that fit with the theme of the course (making invisible linguistic structure explicit) and that implement some nontrivial algorithm (like the ones discussed in class), but these are not hard constraints.
 - In terms of workload, a final project should be roughly as much work as one assignment (plus the time you need to write the project documentation). We will briefly talk through your project together to scale it up or down as needed. 
 - You will need to submit a Zip file containing your source code and a PDF file that documents your project. The purpose of the documentation is to explain what problem you are solving; what you did (in technical terms) to solve it; and to evaluate your results. It doesn't have to be long (five pages may suffice), but it does need to explain everything I need to know to evaluate your project easily.
 - Criteria for the grade will include originality (is it a new idea, or are you just directly implementing an algorithm I explained in class); difficulty and ambitiousness; quality of results and implementation; and completeness and clarity of the accompanying paper.
+- The use of LLMs for generating code is **not** allowed. You can use LLMs to help write the project report, but you will need to make this explicit and add a one-page discussion of your experiences at the end of the report.
+
 
 I want to talk to everyone about their project idea before the end of the semester. In order to use our discussion time efficiently, I'd like to prepare a bit. Thus, everyone should please **send me a project sketch** in advance. Use the link to the Google Form that you were given in class.
 
