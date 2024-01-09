@@ -81,7 +81,7 @@ You will need to take great care to pass the right values to your CLE implementa
 
 ## Submission
 
-Document the best values you obtained for training loss, head tagging accuracy, and UAS, and how you got them.
+Document the best values you obtained for training loss, head tagging accuracy, and UAS (unlabeled attachment score), and how you got them.
 Submit a picture of the learning curves that show how these metrics evolved in training.
 
 
