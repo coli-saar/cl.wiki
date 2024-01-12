@@ -27,5 +27,5 @@ Alternatively, you can choose to use any open-source LLM and run it on your own 
 
 Discuss the findings from your finetuning and prompting experiments, with regard to speed, accuracy, and the amount of required training data, and to anything else you found interesting. If you used a pre-trained NLI model in the finetuning part of the assignment, you may have to speculate about training time.
 
-Double-check whether SNLI is actually a well-designed task by evaluating your models on inputs where only the hypothesis and not the premise is given. This should reduce the accuracy of the models to chance level (33% accuracy = even choice among three alternative labels).
+Double-check whether SNLI is actually a well-designed task by evaluating your models on inputs where only the hypothesis and not the premise is given. On a well-designed task, this should reduce the accuracy of the models to chance level (33% accuracy = even choice among three alternative labels). Discuss your findings.
 
