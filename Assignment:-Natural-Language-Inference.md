@@ -9,7 +9,7 @@ For this final assignment, you are free to use any Pytorch or Hugging Face class
 
 Implement, train, or obtain an NLI model and evaluate it on the SNLI dataset. You can develop your own model, e.g. by finetuning RoBERTa or adding a classification model on top, or you can use an existing model, such as [nli-roberta-base](https://huggingface.co/cross-encoder/nli-roberta-base).
 
-Report the accuracy, training time, and the runtime on the validation set.
+Report the accuracy and the runtime on the validation set, and report the training time.
 
 
 ## Prompting (40 points)
