@@ -17,7 +17,9 @@ Investigate Zipf's Law empirically. Use the following freely available corpora:
 - [SETIMES Turkish-Bulgarian parallel newspaper text](http://opus.lingfil.uu.se/download.php?f=SETIMES2/bg-tr.txt.zip)
 
 For each corpus, compute a list of unique words sorted by descending
-frequency. Feel free to tokenize however you like, e.g. by splitting
+frequency. Treat SETIMES as two separate corpora, one in Turkish and one in Bulgarian.
+
+Feel free to tokenize however you like, e.g. by splitting
 at whitespace. Use the Python library [matplotlib](https://matplotlib.org/) to plot the
 frequency curves for the corpora, i.e. x-axis is position in the
 frequency list, y-axis is frequency. Make sure to provide both a plot
