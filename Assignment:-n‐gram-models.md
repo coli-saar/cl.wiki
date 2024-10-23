@@ -14,10 +14,12 @@ Investigate Zipf's Law empirically. Use the following freely available corpora:
 
 - [King James Bible](https://raw.githubusercontent.com/coli-saar/cl/main/a1/kingjamesbible_tokenized.txt)
 - [The Jungle Book](https://raw.githubusercontent.com/coli-saar/cl/main/a1/junglebook.txt)
-- [SETIMES Turkish-Bulgarian parallel newspaper text](http://opus.lingfil.uu.se/download.php?f=SETIMES2/bg-tr.txt.zip)
+- [SETIMES Turkish-Bulgarian parallel newspaper text](https://huggingface.co/datasets/community-datasets/setimes)
 
 For each corpus, compute a list of unique words sorted by descending
 frequency. Treat SETIMES as two separate corpora, one in Turkish and one in Bulgarian.
+You will need to read up on how to iterate over a [Huggingface Dataset](https://huggingface.co/docs/datasets/index)
+- this is an investment that will pay off very quickly.
 
 Feel free to tokenize however you like, e.g. by splitting
 at whitespace. Use the Python library [matplotlib](https://matplotlib.org/) to plot the
