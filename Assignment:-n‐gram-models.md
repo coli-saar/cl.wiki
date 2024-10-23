@@ -14,7 +14,7 @@ Investigate Zipf's Law empirically. Use the following freely available corpora:
 
 - [King James Bible](https://raw.githubusercontent.com/coli-saar/cl/main/a1/kingjamesbible_tokenized.txt)
 - [The Jungle Book](https://raw.githubusercontent.com/coli-saar/cl/main/a1/junglebook.txt)
-- [SETIMES Turkish-Bulgarian parallel newspaper text](https://huggingface.co/datasets/community-datasets/setimes)
+- [SETIMES Bulgarian-Turkish parallel newspaper text](https://huggingface.co/datasets/community-datasets/setimes) (bg-tr)
 
 For each corpus, compute a list of unique words sorted by descending
 frequency. Treat SETIMES as two separate corpora, one in Turkish and one in Bulgarian.
