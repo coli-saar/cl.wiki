@@ -18,8 +18,8 @@ Investigate Zipf's Law empirically. Use the following freely available corpora:
 
 For each corpus, compute a list of unique words sorted by descending
 frequency. Treat SETIMES as two separate corpora, one in Turkish and one in Bulgarian.
-You will need to read up on how to iterate over a [Huggingface Dataset](https://huggingface.co/docs/datasets/index)
-- this is an investment that will pay off very quickly.
+You will need to read up on how to iterate over a [Huggingface Dataset](https://huggingface.co/docs/datasets/index);
+this is an investment that will pay off very quickly.
 
 Feel free to tokenize however you like, e.g. by splitting
 at whitespace. Use the Python library [matplotlib](https://matplotlib.org/) to plot the
