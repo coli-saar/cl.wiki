@@ -16,8 +16,6 @@ First, implement the Viterbi algorithm for finding the optimal state (tag) seque
 
 Make sure your Viterbi algorithm runs properly on the example before you proceed to the next step. Submit the best state sequence $x$ that your Viterbi implementation finds for $y = 3, 1, 3$ and its joint probability $P(x, y)$.
 
-There are plenty of other detailed illustrations for the Viterbi algorithm on the Web from which you can take example HMMs. Please resist the temptation to copy Python code from those websites; that would be plagiarism.
-
 
 ## Training
 
