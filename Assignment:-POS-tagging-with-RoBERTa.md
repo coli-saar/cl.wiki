@@ -1,15 +1,17 @@
-In this assignment, you will reimplement the part-of-speech tagger from an [earlier exercise](https://github.com/coli-saar/cl/wiki/Assignment:-POS-tagging-with-HMMs) with neural networks. We will use the [Pytorch](https://pytorch.org/) library and make extensive use of prepackaged datasets and pretrained models from [Huggingface](https://huggingface.co/). More specifically, we will implement a very simple tagging model that just puts a linear layer on top of [XLM-RoBERTa](https://huggingface.co/docs/transformers/model_doc/xlm-roberta), an optimized, crosslingual variant of BERT that is trained on 100 languages. The instructions below are more detailed than in earlier assignments to help you navigate these more complicated libraries.
+In this assignment, you will reimplement the part-of-speech tagger from an [earlier exercise](https://github.com/coli-saar/cl/wiki/Assignment:-POS-tagging-with-HMMs) with neural networks. We will use the [Pytorch](https://pytorch.org/) library and make extensive use of prepackaged datasets and pretrained models from [Huggingface](https://huggingface.co/). More specifically, we will implement a very simple tagging model that just puts a linear layer on top of [XLM-RoBERTa](https://huggingface.co/docs/transformers/model_doc/xlm-roberta), an optimized, crosslingual variant of BERT that is trained on 100 languages. 
 
-There are a lot of tutorials on implementing neural tagging models on the Internet. You are welcome to read and watch them, but please submit code that is your own and not copied. Please also refrain from using LLM-based code generation tools such as Copilot. Plagiarism is not okay and will have consequences. I trust your honesty in this.
+Below, I am giving you detailed instructions to help you navigate these more complicated libraries. You are welcome to ignore my instructions if you are a Pytorch expert, but please make sure that (a) you use the dataset specified below, (b) you use the standard Pytorch training loop (and not the more compact code offered e.g. by the [Huggingface Trainer](https://huggingface.co/docs/transformers/main_classes/trainer) class), and (c) the tutors can clearly distinguish the pieces of the code that take care of the four following steps:
 
-Be aware that training a neural network is time-intensive. On my computer, one epoch of training takes a few minutes, and a complete training run takes up to an hour. Consider developing and debugging your code on a subset of the training corpus (e.g. the first minibatch) until you believe it works correctly. Also, make sure that you start early. If your own computer is not fast enough to train a neural network, feel free to use the department's compute servers or [Google Colab](https://colab.research.google.com/).
+- Data loading and tokenization: 15 points
+- Defining the neural model: 30 points
+- Training: 35 points
+- Evaluation (on the development set): 20 points
 
-The points for this assignment are distributed as follows:
+Of course you are also welcome to simply follow the instructions below.
 
-- Data loading and tokenization: 15 
-- Defining the neural model: 30 
-- Training: 35
-- Evaluation (on the development set): 20
+There are a lot of tutorials on implementing neural tagging models on the Internet. You are welcome to read and watch them, but please submit code that is your own and not copied or LLM-generated. Be aware that a tutorial may be based on older versions of Pytorch or Huggingface than yours, so they may no longer work.
+
+Finally, be aware that training a neural network is time-intensive. On my laptop, one epoch of training takes a few minutes, and a complete training run takes up to an hour. Consider developing and debugging your code on a subset of the training corpus (e.g. the first minibatch) until you believe it works correctly. Also, make sure that you start early. If your own computer is not fast enough to train a neural network, feel free to use the department's compute servers or [Google Colab](https://colab.research.google.com/).
 
 
 
@@ -145,9 +147,9 @@ Some notes:
 
 ## Where to go from here
 
-The model we implemented above is very simple, and probably not the most accurate model you can build with XLM-RoBERTa. I get just under 95% accuracy on a typical training run.
+Congratulations! You have implemented a POS tagger with a neural network. I get just under 95% accuracy on a typical training run with my own implementation.
 
-Feel free to extend the model for extra credit. Here are some ideas that might improve the accuracy:
+However, there is still room for improvement. Feel free to extend the model for extra credit. Here are some ideas that might improve the accuracy:
 
 - Use multiple linear layers rather than just one, separated by a nonlinearity.
 - Replace the linear layers by an LSTM or transformer layer.
