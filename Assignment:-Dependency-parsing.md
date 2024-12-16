@@ -52,7 +52,7 @@ The Dozat & Manning edge scoring model is quite simple, even if it is not explai
 
 In a nutshell, you will proceed as follows:
 
-- From the XLM-RoBERTa embeddings of each token, extract representations `H_head` and `H_dep` using a one-layer [MLP](https://en.wikipedia.org/wiki/Multilayer_perceptron) with some output dimension $d$ (see the D&M paper for suggestions on hyperparameters). Note that you need a separate MLP for the head and for the dep representation.
+- From the XLM-RoBERTa embeddings of each token, extract representations `H_head` and `H_dep` using a one-layer [MLP](https://en.wikipedia.org/wiki/Multilayer_perceptron) (...a linear layer followed by a non-linear activation function) with some output dimension $d$ (see the D&M paper for suggestions on hyperparameters). Note that you need a separate MLP for the head and for the dep representation.
 - Calculate a score for each pair of a potential head $i$ and potential dependent $j$, by multiplying `H_head[i].T * U1 * H_dep[j] + H_head[i].T * u2`. U1 is a $d \times d$ matrix, and u2 is a $d$-dimensional vector; their entries are parameters of the model which are learned in training. Make sure that `H_head` and `H_dep` are of the right shapes to make all the [matrix multiplications](https://pytorch.org/docs/stable/generated/torch.matmul.html) work; the result should be a single number. You may have to [transpose](https://pytorch.org/docs/stable/generated/torch.transpose.html) one of the tensors (indicated by the `.T` above).
 - Treat these scores as the logits in a cross-entropy loss, as discussed in [the tagging assignment](https://github.com/coli-saar/cl/wiki/Assignment:-POS-tagging-with-RoBERTa#defining-your-neural-model).
 
