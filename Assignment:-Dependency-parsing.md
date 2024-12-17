@@ -1,13 +1,15 @@
 In this assignment, you will implement a graph-based dependency parser. More specifically, you will implement the neural edge scoring model by [Dozat & Manning](https://arxiv.org/abs/1611.01734), using RoBERTa encodings for the tokens rather than a three-layer BiLSTM as they did.
 
+As in the [neural tagging assignment](https://github.com/coli-saar/cl/wiki/Assignment:-POS-tagging-with-RoBERTa), you are free to follow the detailed instructions below or not, but please make sure that it is easy for the tutors to distinguish the code for the different sections of the assignment. This time, you can use Huggingface classes in addition to anything in Pytorch or Numpy, but please make sure that you keep to the spirit of the assignment; e.g. don't just use a pre-existing implementation of the Dozat & Manning model.
+
 Throughout the assignment, be aware of the following pitfalls:
 
-- The tokenization in the CoNLL-U files with the dependency annotations is not the same as the tokenization produced by the RoBERTa tokenizer. You are familiar with this from the tagging assignment, but it is now even more unpleasant because you are predicting positions in the sentence and not just POS tags, and may therefore have to map RoBERTa positions back into CoNLL-U positions.
-- The HEAD annotations in the CoNLL-U files start counting at 1 for the position of the first word; a head of 0 is used to indicate the root node of the dependency tree. By contrast, Python will start counting positions in a list or tensor at 0. Finally, the RoBERTa tokenizer inserts a beginning-of-sequence symbol `<s>` at the start of the sentence, pushing the position of the first "real" token to 1. You should document your data structures extra carefully to navigate this jungle of indexing decisions.
+- The tokenization in the CoNLL-U files with the dependency annotations is not the same as the tokenization produced by the RoBERTa tokenizer. You are familiar with this problem from the tagging assignment, but it is now even more unpleasant because you are predicting positions in the sentence and not just POS tags, and may therefore have to map RoBERTa positions back into CoNLL-U positions.
+- The HEAD annotations in the CoNLL-U files start counting at 1 for the position of the first word; a head of 0 is used to indicate the root node of the dependency tree (which does not correspond to a word or token in the sentence). By contrast, Python will start counting positions in a list or tensor at 0. Finally, the RoBERTa tokenizer inserts a beginning-of-sequence symbol `<s>` at the start of the sentence, pushing the position of the first "real" token to 1. You should document your data structures extra carefully to navigate this jungle of indexing decisions.
 
 ## Loading the corpus (10 points)
 
-Use the Huggingface and Pytorch methods for loading the `en_ewt` UD dataset, as in the [RoBERTa POS tagging assignment](https://github.com/coli-saar/cl/wiki/Assignment:-POS-tagging-with-RoBERTa). Unlike in that assignment, we will ignore the annotated POS tags and focus on the `head` and `deprel` features. Check the [CoNLL-U documentation](https://universaldependencies.org/format.html) and the documentation of [UD dependency relations](https://universaldependencies.org/u/dep/) for details.
+Use the Huggingface and Pytorch methods for loading the `en_ewt` UD dataset, as in the [tagging assignment](https://github.com/coli-saar/cl/wiki/Assignment:-POS-tagging-with-RoBERTa). Unlike in that assignment, we will ignore the annotated POS tags and focus on the `head` and `deprel` features. Check the [CoNLL-U documentation](https://universaldependencies.org/format.html) and the documentation of [UD dependency relations](https://universaldependencies.org/u/dep/) for details.
 
 You can use this list of UD dependency relations (= edge labels):
 
@@ -52,9 +54,11 @@ The Dozat & Manning edge scoring model is quite simple, even if it is not explai
 
 In a nutshell, you will proceed as follows:
 
-- From the XLM-RoBERTa embeddings of each token, extract representations `H_head` and `H_dep` using a one-layer [MLP](https://en.wikipedia.org/wiki/Multilayer_perceptron) (...a linear layer followed by a non-linear activation function) with some output dimension $d$ (see the D&M paper for suggestions on hyperparameters). Note that you need a separate MLP for the head and for the dep representation.
+- From the XLM-RoBERTa embeddings of each token, extract representations `H_head` and `H_dep` using a one-layer [MLP](https://en.wikipedia.org/wiki/Multilayer_perceptron) with some output dimension $d$ (see the D&M paper for suggestions on hyperparameters). Note that you need a separate MLP for the head and for the dep representation.
 - Calculate a score for each pair of a potential head $i$ and potential dependent $j$, by multiplying `H_head[i].T * U1 * H_dep[j] + H_head[i].T * u2`. U1 is a $d \times d$ matrix, and u2 is a $d$-dimensional vector; their entries are parameters of the model which are learned in training. Make sure that `H_head` and `H_dep` are of the right shapes to make all the [matrix multiplications](https://pytorch.org/docs/stable/generated/torch.matmul.html) work; the result should be a single number. You may have to [transpose](https://pytorch.org/docs/stable/generated/torch.transpose.html) one of the tensors (indicated by the `.T` above).
 - Treat these scores as the logits in a cross-entropy loss, as discussed in [the tagging assignment](https://github.com/coli-saar/cl/wiki/Assignment:-POS-tagging-with-RoBERTa#defining-your-neural-model).
+
+As a reminder, a multilayer perceptron (MLP) is essentially what I explained to you in class as a feed-forward neural network: a stack of linear layers that are separated by nonlinearities. A one-layer MLP is just a linear layer with a nonlinearity of your choice on top.
 
 You can compute the edge scores individually by looping over all pairs of positions with a for loop, but such an implementation may be unworkably slow. Feel free to think through the multiplications with pen and paper and consolidate all the $O(n^2)$ matrix multiplications into a single tensor multiplication; this will exploit hardware parallelization and make the code much faster (and more concise).
 
@@ -90,7 +94,7 @@ Submit a picture of the learning curves that show how these metrics evolved in t
 Feel free to extend and modify the model in interesting ways. Here are some ideas:
 
 * Predict edge labels and compute labeled attachment scores (LAS).
-* See if you can improve the UAS of your parser to exceed 90 points on `en_ewt`, e.g. with a more complex model architecture.
+* See if you can improve the UAS of your parser to exceed 90 points on `en_ewt`, e.g. with a more complex model architecture, by including the weights of XLM-RoBERTa in the finetuning, or by implementing a (structured) hinge loss instead of simple cross-entropy.
 * Save your trained model to a file, and then write some code that loads it and evaluates it on the test set. Maybe you want to read the test data from a CoNLL-U file, save your parses to a CoNLL-U file, and use the [official evaluation script](https://github.com/UniversalDependencies/tools).
 * Try parsing other corpora and languages and discuss your findings.
 
