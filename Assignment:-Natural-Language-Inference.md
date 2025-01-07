@@ -18,14 +18,14 @@ Now use in-context learning (aka prompting) with a pre-trained large language mo
 
 Run the LLM on at least the first 100 examples from the validation set and report accuracy and runtime. If you don't evaluate on the entire validation set, make sure you evaluate the finetuned model on the same set as the prompting model, to ensure comparability of your results. Also submit three interesting instantiated prompts with the LLM-generated outputs.
 
-You have a choice regarding the LLM you want to use. The easiest and most accurate option will be to use the [OpenAI API](https://platform.openai.com/docs/introduction) with the `gpt-4-1106-preview` model (aka [GPT-4 Turbo](https://help.openai.com/en/articles/8555510-gpt-4-turbo)). This will require you to make an OpenAI account and pay a small amount of money.
+You have a choice regarding the LLM you want to use. The most accurate option will be to use the [OpenAI API](https://platform.openai.com/docs/introduction) with the `gpt-4o` model. You will need to create an OpenAI account and pay a few dollars in usage fees.
 
-Alternatively, you can choose to use any open-source LLM and run it on your own computer or a server. One way to do it is to use the [GPT4All Python API](https://docs.gpt4all.io/gpt4all_python.html), e.g. with an instruction-tuned [Mistral](https://docs.mistral.ai/) model; you can get one in the `gguf` format that GPT4All can read from [this website](https://huggingface.co/TheBloke/Mistral-7B-Instruct-v0.2-GGUF). Note that these models require a substantial amount of main memory. Feel free to try out the [quantized](https://www.tensorops.ai/post/what-are-quantized-llms) models (Q4, Q5), especially if you run on CPU.
+Alternatively, you can choose to use an open-source LLM and run it on your own computer or a server. One simple way to do this is to use the [Ollama Python API](https://github.com/ollama/ollama-python), e.g. with [Llama 3.2](https://ollama.com/library/llama3.2). Note that this will require a substantial amount of memory.
 
 
 ## Discussion (20 points)
 
 Discuss the findings from your finetuning and prompting experiments, with regard to speed, accuracy, and the amount of required training data, and to anything else you found interesting. If you used a pre-trained NLI model in the finetuning part of the assignment, you may have to speculate about training time.
 
-Double-check whether SNLI is actually a well-designed task by evaluating your models on inputs where only the hypothesis and not the premise is given. If the dataset was built carefully enough, this should reduce the accuracy of the models to chance level (33% accuracy = even choice among three alternative labels). Discuss your findings.
+As a sanity check, evaluate your models on inputs where only the hypothesis and not the premise is given. If the dataset was built carefully enough and SNLI didn't leak into the LLM's training data, this should reduce the accuracy of the models to chance level (33% accuracy = even choice among three alternative labels). Discuss your findings.
 
