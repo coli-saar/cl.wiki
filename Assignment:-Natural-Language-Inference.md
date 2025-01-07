@@ -5,7 +5,7 @@ We will use the [Stanford NLI Corpus](https://nlp.stanford.edu/projects/snli/) (
 For this final assignment, you are free to use any Pytorch or Hugging Face classes that you like. However, this makes it even more important that you **document and explain your code in detail**. Document in your submission which models you used and describe them briefly, and be sure to submit your prompt templates.
 
 
-## Supervised Training (40 points)
+## Finetuning (40 points)
 
 Implement, train, or obtain an NLI model and evaluate it on the SNLI dataset. You can develop your own model, e.g. by finetuning RoBERTa or adding a classification model on top, or you can use an existing model, such as [nli-roberta-base](https://huggingface.co/cross-encoder/nli-roberta-base).
 
