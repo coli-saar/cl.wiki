@@ -129,7 +129,7 @@ Implement this properly for your own model. Here are some tips:
 
 Plot [learning curves](https://machinelearningmastery.com/learning-curves-for-diagnosing-machine-learning-model-performance/) during training, so you can diagnose whether your model is learning and how well. There are many ways to do this; my favorite right now is [Weights & Biases](https://docs.wandb.ai/quickstart), which is very easy to set up and free for personal use. 
 
-Submit some representative pictures of your learning curves. Your goal should be to get the training loss very close to zero. (A training loss of exactly zero would mean that the model has perfectly memorized the training data.)
+Submit some representative pictures of your learning curves (training and development). Your goal should be to get the training loss very close to zero. (A training loss of exactly zero would mean that the model has perfectly memorized the training data.)
 
 
 ## Evaluation
