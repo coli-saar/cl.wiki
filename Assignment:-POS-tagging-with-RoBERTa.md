@@ -147,7 +147,7 @@ Some notes:
 
 ## Where to go from here
 
-Congratulations! You have implemented a POS tagger with a neural network. I get just under 95% accuracy on a typical training run with my own implementation.
+Congratulations! You have implemented a POS tagger with a neural network. I get just under 95% development accuracy on a typical training run with my own implementation.
 
 However, there is still room for improvement. Feel free to extend the model for extra credit. Here are some ideas that might improve the accuracy:
 
