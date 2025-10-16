@@ -63,9 +63,12 @@ asking you to test the independence assumptions of unigram language
 models.
 
 *Pointwise mutual information*,
-$$\mathrm{pmi}(w_1,w_2) = \log \frac{P(X_t = w_1, X_{t+1} = w_2)}{P(X_t =
+
+```math
+\mathrm{pmi}(w_1,w_2) = \log \frac{P(X_t = w_1, X_{t+1} = w_2)}{P(X_t =
   w_1) \cdot P(X_{t+1} = w_2)}
-\approx \log \frac{C(w_1 w_2) \cdot N}{C(w_1) \cdot C(w_2)},$$
+\approx \log \frac{C(w_1 w_2) \cdot N}{C(w_1) \cdot C(w_2)},
+```
 
 is a measure of statistical dependence of the events $X_t = w_1$ and
 $X_{t+1} = w_2$; $C(w)$ is the absolute frequency and $N$ is the size
