@@ -32,7 +32,9 @@ Once you have trained a model, predict POS tags on unseen data (the test set) us
 
 Report the accuracy by dividing the total number of correctly classified tokens (across the whole corpus) by the total number of tokens in the corpus. You can write the output of your tagger back into a CoNLL-U file if you wish, but this is not required.
 
-Note that your tagger will initially fail to produce output for sentences that contain words you haven't seen in training. If you have such a word $w$ appear at sentence position $t$, you will have $b_j(w) = 0$ for all states/tags $j$, and therefore $V_t(j) = 0$ for all $j$. Adapt your tagger by implementing the following crude approach to unknown words. Whenever you get $V_t(j) = 0$ for all $j$ because of an unknown word $w$ at position $t$, pretend that $b_j(w) = 1$ for all $j$. This will basically set $V_t(j) = \max_i V_{t-1}(i) \cdot a_{ij}$, and allow you to interpolate the missing POS tag based on the transition probabilities alone.
+Note that your tagger will initially fail to produce output for sentences that contain words you haven't seen in training. If you have such a word $w$ appear at sentence position $t$, you will have $b_j(w) = 0$ for all states/tags $j$, and therefore $V_t(j) = 0$ for all $j$.
+
+Adapt your tagger with a mechanism for unknown word handling. One simple idea is as follows: Whenever you get $V_t(j) = 0$ for all $j$ because of an unknown word $w$ at position $t$, pretend that $b_j(w) = 1$ for all $j$. This will basically set $V_t(j) = \max_i V_{t-1}(i) \cdot a_{ij}$, and allow you to interpolate the missing POS tag based on the transition probabilities alone. You can get creative here if you wish, but we will only give full credit to solutions that work at least as well as the simple approach proposed above. Thus, we recommend implementing the simple approach first and then evaluating your own ideas in comparison to it.
 
 
 ## Extra credit
