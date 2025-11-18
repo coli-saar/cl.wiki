@@ -43,13 +43,14 @@ for sentence in t:
 ```
 
 However, the NLTK version of the ATIS grammar is not in [Chomsky Normal
-Form](https://en.wikipedia.org/wiki/Chomsky_normal_form) (CNF), which you will need for your CKY parser. Feel free to
-implement a conversion module for extra credit, but for your
-convenience, we have already converted the ATIS CFG into CNF; you can
-[download it from Github](https://github.com/coli-saar/cl/blob/main/a3/atis.zip).
-You can then read the grammar from the file using
-[CFG.fromstring()](https://www.nltk.org/howto/grammar.html#grammar-parsing)  and utilize the  features of the
-[nltk.grammar](https://www.nltk.org/howto/grammar.html) module on the resulting object.
+Form](https://en.wikipedia.org/wiki/Chomsky_normal_form) (CNF), which you will need for your CKY parser. 
+Pick one of these three methods for obtaining a grammar in CNF:
+
+- [Download the CNF grammar we provide on Github](https://github.com/coli-saar/cl/blob/main/a3/atis.zip). You can then read the grammar from the file using [CFG.fromstring()](https://www.nltk.org/howto/grammar.html#grammar-parsing)  and utilize the  features of the [nltk.grammar](https://www.nltk.org/howto/grammar.html) module on the resulting object.
+
+- Apply the [chomsky_normal_form](https://tedboy.github.io/nlps/generated/generated/nltk.Tree.chomsky_normal_form.html) function from NLTK to the NLTK ATIS grammar.
+
+- Implement your own conversion function for extra credit.
 
 ### Recognizer (45 points)
 
