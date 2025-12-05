@@ -19,7 +19,17 @@ Finally, be aware that training a neural network is time-intensive. On my laptop
 
 For this assignment, we will use the `de_gsd` section of the German [Universal Dependencies](https://huggingface.co/datasets/universal_dependencies) dataset. Each token in this dataset has been annotated with a POS tag from the [Universal POS tagset](https://universaldependencies.org/u/pos/).
 
-Use the [load_dataset](https://huggingface.co/docs/datasets/load_hub) function to download `de_gsd` from the Huggingface dataset hub. You can use `universal_dependencies` as the "path" and `de_gsd` as the "name".
+Use the [load_dataset](https://huggingface.co/docs/datasets/load_hub) function to download `de_gsd` from the Huggingface dataset hub. As of Huggingface Datasets 4, loading the dataset is a little clunky:
+
+```
+base_url = f'https://huggingface.co/datasets/universal-dependencies/universal_dependencies/resolve/refs/convert/parquet/de_gsd/'
+data_files = {
+    'train': base_url + 'train/0000.parquet',
+    'validation': base_url + 'validation/0000.parquet',
+    'test': base_url + 'test/0000.parquet',
+}
+dataset = load_dataset('parquet', data_files=data_files)
+```
 
 Explore the dataset, e.g. by counting the instances in the train, validation, and test set. Read the first couple of sentences with their associated POS tags (in the `upos` feature), and store the list of possible POS tags in a variable.
 
