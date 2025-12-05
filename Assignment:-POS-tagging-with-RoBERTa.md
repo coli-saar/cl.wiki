@@ -9,7 +9,7 @@ Below, I am giving you detailed instructions to help you navigate these more com
 
 Of course you are also welcome to simply follow the instructions below.
 
-There are a lot of tutorials on implementing neural tagging models on the Internet. You are welcome to read and watch them, but please submit code that is your own and not copied or LLM-generated. Be aware that a tutorial may be based on older versions of Pytorch or Huggingface than yours, so they may no longer work.
+There are a lot of tutorials on implementing neural tagging models on the Internet. You are welcome to read and watch them, but please submit code that is your own and not copied or LLM-generated. Be aware that an online tutorial may be based on older versions of Pytorch or Huggingface than yours, so they may no longer work.
 
 Finally, be aware that training a neural network is time-intensive. On my laptop, one epoch of training takes a few minutes, and a complete training run takes up to an hour. Consider developing and debugging your code on a subset of the training corpus (e.g. the first minibatch) until you believe it works correctly. Also, make sure that you start early. If your own computer is not fast enough to train a neural network, feel free to use the department's compute servers or [Google Colab](https://colab.research.google.com/).
 
@@ -78,6 +78,8 @@ You now have a function to tokenize a Huggingface dataset, but for your training
 Use Huggingface's [map](https://huggingface.co/docs/datasets/v2.14.5/en/package_reference/main_classes#datasets.Dataset.map) function to tokenize the entire training set. Then follow the tutorial above to convert the tokenized training set into a DataLoader. 
 
 While you're at it, group your training instances into [minibatches](https://machinelearningmastery.com/gentle-introduction-mini-batch-gradient-descent-configure-batch-size/) when you create the DataLoader; then each time you obtain a new element from the DataLoader when you iterate over it, you will obtain a tensor that represents the entire minibatch. As you do this, you need to make sure that all input sentences in the same batch are of the same length. You can achieve this by allowing the `map` function to pad them with dummy tokens. 
+
+It is easiest to start with a batch size of 1 (one sentence per minibatch), because then you don't have to think about padding and the linear algebra in your model is easier to think about. Increasing the batch size up to the limit that your CPU or GPU can handle will make training much faster. The bottleneck on a GPU is usually the GPU's memory.
 
 Note that the dataset then contains both the `input_ids` feature as before and an `attention_mask` feature that tells you which tokens are real tokens and which ones were added in the padding step. Make sure you pass the `attention_mask` as input to XLM-RoBERTa so it handles them correctly in its internal computations.
 
