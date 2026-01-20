@@ -7,9 +7,12 @@ For this final assignment, you are free to use any Pytorch or Hugging Face class
 
 ## Finetuning (40 points)
 
-Implement, train, or obtain an NLI model and evaluate it on the SNLI dataset. You can develop your own model, e.g. by finetuning RoBERTa or adding a classification model on top, or you can use an existing model, such as [nli-roberta-base](https://huggingface.co/cross-encoder/nli-roberta-base).
+Train an NLI model and evaluate it on the SNLI dataset. You can start from a general-purpose pretrained model, such as RoBERTa or T5, if you wish.
 
 Report the accuracy and the runtime on the validation set, and report the training time.
+
+For a reduced number of points, you can instead use an existing model that has already been finetuned on SNLI, such as  [nli-roberta-base](https://huggingface.co/cross-encoder/nli-roberta-base). In this case, you won't be able to report the training time or a learning curve.
+
 
 
 ## Prompting (40 points)
@@ -18,7 +21,7 @@ Now use in-context learning (aka prompting) with a pre-trained large language mo
 
 Run the LLM on at least the first 100 examples from the validation set and report accuracy and runtime. If you don't evaluate on the entire validation set, make sure you evaluate the finetuned model on the same set as the prompting model, to ensure comparability of your results. Also submit three interesting instantiated prompts with the LLM-generated outputs.
 
-You have a choice regarding the LLM you want to use. The most accurate option will be to use the [OpenAI API](https://platform.openai.com/docs/introduction) with the `gpt-4o` model. You will need to create an OpenAI account and pay a few dollars in usage fees.
+You have a choice regarding the LLM you want to use. The most accurate option will be to use the [OpenAI API](https://platform.openai.com/docs/introduction) with an up-to-date model. You will need to create an OpenAI account and pay a few dollars in usage fees.
 
 Alternatively, you can choose to use an open-source LLM and run it on your own computer or a server. One simple way to do this is to use the [Ollama Python API](https://github.com/ollama/ollama-python), e.g. with [Llama 3.2](https://ollama.com/library/llama3.2). Note that this will require a substantial amount of memory.
 
