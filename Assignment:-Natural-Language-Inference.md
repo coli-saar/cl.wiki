@@ -1,6 +1,6 @@
 In this assignment, you will build a system that does "natural language inference" (NLI). It will determine, for a "premise" sentence and a "hypothesis" sentence, whether the hypothesis follows from the premise.
 
-We will use the [Stanford NLI Corpus](https://nlp.stanford.edu/projects/snli/) (SNLI), which is [also available on Hugging Face](https://huggingface.co/datasets/snli). As explained on the SNLI website (which you should read), the premise can either *entail* the hypothesis; the hypothesis can *contradict* the premise; or they can be *neutral* with respect to each other. The dataset is balanced: One third of instances are of each type, so a system that guesses at random achieves an accuracy of 33%.
+We will use the [Stanford NLI Corpus](https://nlp.stanford.edu/projects/snli/) (SNLI), which is [also available on Hugging Face](https://huggingface.co/datasets/stanfordnlp/snli). As explained on the SNLI website (which you should read), the premise can either *entail* the hypothesis; the hypothesis can *contradict* the premise; or they can be *neutral* with respect to each other. The dataset is balanced: One third of instances are of each type, so a system that guesses at random achieves an accuracy of 33%.
 
 For this final assignment, you are free to use any Pytorch or Hugging Face classes that you like. However, this makes it even more important that you **document and explain your code in detail**. Document in your submission which models you used and describe them briefly, and be sure to submit your prompt templates.
 
