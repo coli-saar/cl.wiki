@@ -4,7 +4,8 @@ installed and familiarized yourself with the [NLTK 3 library](https://www.nltk.o
 credit, do Problem 1 and one of Problem 2 and Problem 3. Feel free
 to do all three, or to extend one of the problems, for extra credit.
 
-Please do not use any NLTK classes except those that are explicitly allowed.
+Please do not use any NLTK classes except those that are explicitly allowed,
+and no other Python library.
 You can use [numpy](https://numpy.org/) in all assignments if you find it useful.
 
 
