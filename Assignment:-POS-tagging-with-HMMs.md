@@ -12,7 +12,7 @@ The task is mostly very straightforward, but each step requires careful design. 
 
 ## Viterbi algorithm
 
-First, implement the Viterbi algorithm for finding the optimal state (tag) sequence given the sequence of observations (words). We suggest you test your implementation on a small example for which you know the correct tag sequence, such as the *Eisner's Ice Cream* HMM from the lecture.
+First, implement the Viterbi algorithm for finding the optimal state (tag) sequence given the sequence of observations (words). Test your implementation on the *Eisner's Ice Cream* HMM from the lecture - this is a small example for which you know the best probabilities and tags.
 
 Make sure your Viterbi algorithm runs properly on the example before you proceed to the next step. Submit the best state sequence $x$ that your Viterbi implementation finds for $y = 3, 1, 3$ and its joint probability $P(x, y)$.
 
