@@ -68,8 +68,12 @@ Now extend your CKY recognizer into a parser by
 adding backpointers. Also implement a function that extracts the set
 of all parse trees from the backpointers in the chart. Feel free to
 use the NLTK module [nltk.tree](https://www.nltk.org/howto/tree.html) for this purpose.
-Notice that only objects of class `ImmutableTree` can be used as elements of Python sets,
-whereas raw `Tree` objects cannot.
+
+Notice that if you choose to represent the set of trees as a Python set,
+you have to use objects of class `ImmutableTree`; raw `Tree` objects cannot
+be elements of a Python set. Alternatively, you can use Python lists
+instead of sets if you can provide a good argument why this does not affect
+asymptotic complexity.
 
 ### Presenting your results (10 points)
 
