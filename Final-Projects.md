@@ -11,7 +11,7 @@ Instead of a written exam, you will do final projects to get credit for this cla
 - In terms of **workload**, a final project should be roughly as much work as one assignment (plus the time you need to write the project documentation). We will briefly talk through your project together to scale it up or down as needed. 
 - You will need to **submit a Zip file** containing your source code and a PDF file that documents your project. The purpose of the documentation is to explain what problem you are solving; what you did (in technical terms) to solve it; and to evaluate your results. It doesn't have to be long, but it does need to explain everything I need to know to evaluate your project easily.
 - **Criteria for the grade** will include originality (is it a new idea, or are you just directly implementing an algorithm I explained in class); difficulty and ambitiousness; quality of results and implementation; and completeness and clarity of the accompanying paper.
-- The use of **LLMs for generating code** is **not** allowed. You can use LLMs to help write the project report, but you will need to make this explicit and add a one-page discussion of your experiences at the end of the report.
+- **The use of LLMs is not allowed**. This includes both code generation and the writing of the project report. 
 
 The **deadline for submitting the final project** was specified in class. I will do my best to grade all projects before classes start in April.
 
